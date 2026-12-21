@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070b16" />
 <link rel="icon" href="data:," />
 <title>Once del Madrid con amigos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +18,7 @@
     --night:#0a0f1e; --night-text:#f5f2ea; --night-dim:#98a0b8; --danger:#d92d20; --radius:14px;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;background:#070b16}
   body{margin:0;background:var(--bg);color:var(--text);
     font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
@@ -1446,19 +1447,21 @@ function faceHtml(name,number,cls){
     +(photo?'<img src="'+esc(photo)+'" alt="Foto de '+esc(name)+'" loading="lazy" onerror="this.remove()">':"");
   return '<span class="face '+(cls||"")+'">'+inner+"</span>";
 }
-/* Escudos guardados en la propia página (assets/escudos/<id ESPN>.png,
-   bajados de los logos públicos de ESPN); si un rival no tiene, van sus iniciales. */
+/* Escudos desde los logos públicos de ESPN por id de equipo
+   (a.espncdn.com/i/teamlogos/soccer/500/<id>.png): así viajan con el HTML
+   exportado/publicado de un solo archivo y se ven los escudos reales del
+   Madrid y del rival; las iniciales solo quedan de respaldo si no carga. */
 var CREST_IDS={};
 "83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,104,110,114,124,132,134,142,148,160,166,175,243,244,245,2572,2737,2922,2980,359,360,362,364,382,432,436,437,4411,4438,4515,493,494,510,521,5404,5413,5419,5463,570,6832,7206,7320,8447,8678,8961,9028,9812,1068,10629,11420,11487,12587,12597,1538,17534,20179,21922,2250"
   .split(",").forEach(function(id){CREST_IDS[id]=1;});
 /* Respaldo por nombre: los partidos ya guardados pueden no traer el id del rival. */
 var CREST_BY_NAME={"alaves":"96","athletic club":"93","atletico madrid":"1068","barcelona":"83","celta vigo":"85","deportivo":"90","elche":"3751","espanyol":"88","getafe":"2922","levante":"1538","malaga":"99","osasuna":"97","racing santander":"87","rayo vallecano":"101","real betis":"244","real madrid":"86","real sociedad":"89","sevilla":"243","valencia":"94","villarreal":"102","aek athens":"887","as roma":"104","arsenal":"359","aston villa":"362","bayern munich":"132","bodo glimt":"2980","borussia dortmund":"124","club brugge":"570","como":"2572","fc porto":"437","fenerbahce":"436","feyenoord rotterdam":"142","galatasaray":"432","internazionale":"110","lask linz":"4411","lens":"175","lille":"166","liverpool":"364","manchester city":"382","manchester united":"360","napoli":"114","psv eindhoven":"148","paris saint germain":"160","rb leipzig":"11420","sabah fk":"21922","shakhtar donetsk":"493","slavia prague":"494","slovan bratislava":"521","sporting cp":"2250","vfb stuttgart":"134","viking fk":"510","albacete":"2737","almeria":"6832","amorebieta":"12587","burgos":"12597","cd sabadell":"11487","castellon":"4438","ceuta":"5404","cultural leonesa":"10629","cadiz":"3842","cordoba":"8447","eibar":"3752","eldense":"7320","fc andorra":"20179","fc cartagena":"5419","girona":"9812","granada":"3747","huesca":"5413","las palmas":"98","leganes":"17534","mallorca":"84","mirandes":"4515","numancia":"100","ponferradina":"5463","rayo majadahonda":"9028","real oviedo":"92","real valladolid":"95","real zaragoza":"91","sporting gijon":"3788","tenerife":"245","ud logrones":"7206"};
 function crestHtml(name,id){
-  if(!id||!CREST_IDS[String(id)]) id=CREST_BY_NAME[norm(name)]||null;
+  if(!id||!/^\d+$/.test(String(id))) id=CREST_BY_NAME[norm(name)]||null;
   var ini=initials(name);
   return '<span class="crest"><span class="crest-ini" aria-hidden="true">'+esc(ini)+"</span>"
-    +(id&&CREST_IDS[String(id)]
-      ?'<img src="assets/escudos/'+esc(id)+'.png" alt="Escudo del '+esc(name)
+    +(id
+      ?'<img src="https://a.espncdn.com/i/teamlogos/soccer/500/'+esc(id)+'.png" alt="Escudo del '+esc(name)
         +'" onerror="this.remove()">':"")
     +"</span>";
 }
