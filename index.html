@@ -3596,24 +3596,15 @@ function bind(){
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&S.openSlot!=null) closeSheet();
 });
-/* Cuenta atrás cada segundo; al llegar al cierre, resincroniza para cazar el once oficial. */
-var resyncedForDeadline=0;
+/* Cuenta atrás visual cada segundo; no descarga datos.
+   Los datos solo se actualizan al abrir/recargar la página (o con el botón Actualizar). */
 setInterval(function(){
   var act=activeMatch(); if(!act) return;
   var cd=countdownText(act.deadline);
   Array.prototype.forEach.call(document.querySelectorAll("[data-countdown]"),function(el){
     if(cd) el.textContent=cd;
   });
-  if(!cd&&resyncedForDeadline!==act.deadline){
-    resyncedForDeadline=act.deadline; sync();
-  }
 },1000);
-/* Actualización suave cada 2 minutos (clasificación, onces de amigos, once oficial). */
-setInterval(function(){
-  if(document.visibilityState!=="visible"||S.openSlot!=null||S.editingName) return;
-  if(S.view==="juego") return; /* no interrumpir los juegos */
-  sync();
-},120000);
 
 render();
 sync();
